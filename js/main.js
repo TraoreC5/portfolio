@@ -172,39 +172,6 @@ function initReveal() {
 }
 
 /* =========================================================
-   Custom cursor
-   ========================================================= */
-function initCursor() {
-  if (!finePointer || reduced) return;
-  document.documentElement.classList.add('has-cursor');
-  const cursor = $('.cursor');
-  const dot = $('.cursor-dot');
-  const ring = $('.cursor-ring');
-  let mx = -100, my = -100, rx = -100, ry = -100;
-
-  addEventListener('pointermove', (e) => {
-    mx = e.clientX; my = e.clientY;
-    dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-  }, { passive: true });
-  addEventListener('pointerdown', () => cursor.classList.add('is-down'));
-  addEventListener('pointerup', () => cursor.classList.remove('is-down'));
-
-  const interactive = 'a, button, input[type="range"], .tag, .arch-node, .tile, .screen-card, .about-portrait, [data-cursor]';
-  document.addEventListener('pointerover', (e) => {
-    cursor.classList.toggle('is-hover', !!e.target.closest(interactive) || document.body.classList.contains('hover-3d'));
-  });
-  document.addEventListener('hover3d', () => cursor.classList.toggle('is-hover', document.body.classList.contains('hover-3d')));
-  document.addEventListener('pointerleave', () => { mx = my = -100; });
-
-  (function loop() {
-    rx += (mx - rx) * 0.18;
-    ry += (my - ry) * 0.18;
-    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-    requestAnimationFrame(loop);
-  })();
-}
-
-/* =========================================================
    Magnetic buttons & 3D tilt cards
    ========================================================= */
 function initMagnetic() {
@@ -714,7 +681,6 @@ applyConfig();
 initLang();
 initNav();
 initReveal();
-initCursor();
 initMagnetic();
 initTilt();
 initTagSphere();

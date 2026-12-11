@@ -25,22 +25,21 @@ function init() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(0x000000, 0);
 
-  const BG = new THREE.Color('#F2F5FA');
-  const INK = new THREE.Color('#0C1424');
-  const ACCENT = new THREE.Color('#1E5EFF');
-  const DARK = new THREE.Color(0x13203B);
-  const customCursor = document.documentElement.classList.contains('has-cursor');
+  const BG = new THREE.Color('#0B1428');
+  const INK = new THREE.Color('#9CC0FF');
+  const ACCENT = new THREE.Color('#2B6BFF');
+  const DARK = new THREE.Color(0x1D3566);
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(BG, 14, 30);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
   camera.position.set(0, 0.4, 15);
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xd4deec, 1.25));
-  const key = new THREE.DirectionalLight(0xffffff, 1.85);
+  scene.add(new THREE.HemisphereLight(0xeef4ff, 0x162952, 1.35));
+  const key = new THREE.DirectionalLight(0xffffff, 2.0);
   key.position.set(6, 9, 10);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0x528bff, 1.35);
+  const rim = new THREE.DirectionalLight(0x5c96ff, 1.6);
   rim.position.set(-8, -3, -6);
   scene.add(rim);
 
@@ -65,8 +64,8 @@ function init() {
     ['registry', 'gateway'], ['mobile', 'auth'], ['budget', 'analytics'],
   ];
 
-  const solidMat = new THREE.MeshStandardMaterial({ color: 0x13203b, roughness: 0.36, metalness: 0.24, flatShading: true });
-  const coreMat = new THREE.MeshStandardMaterial({ color: ACCENT, roughness: 0.32, metalness: 0.12, emissive: ACCENT, emissiveIntensity: 0.28, flatShading: true });
+  const solidMat = new THREE.MeshStandardMaterial({ color: 0x1d3566, roughness: 0.32, metalness: 0.32, flatShading: true });
+  const coreMat = new THREE.MeshStandardMaterial({ color: ACCENT, roughness: 0.28, metalness: 0.14, emissive: ACCENT, emissiveIntensity: 0.42, flatShading: true });
 
   const nodes = SERVICES.map((s) => {
     const group = new THREE.Group();
@@ -90,7 +89,7 @@ function init() {
 
     const shell = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(s.size * 1.6, 1)),
-      new THREE.LineBasicMaterial({ color: s.core ? ACCENT : INK, transparent: true, opacity: s.core ? 0.52 : 0.15 }),
+      new THREE.LineBasicMaterial({ color: s.core ? 0x6ea3ff : INK, transparent: true, opacity: s.core ? 0.65 : 0.28 }),
     );
     group.add(shell);
 
@@ -121,7 +120,7 @@ function init() {
   const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
 
   /* ---------- edges ---------- */
-  const lineMat = new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0.22 });
+  const lineMat = new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0.32 });
   const links = EDGES.map(([a, b]) => {
     const A = byId[a].group.position;
     const B = byId[b].group.position;
@@ -136,8 +135,8 @@ function init() {
 
   /* ---------- packets ---------- */
   const packetGeo = new THREE.SphereGeometry(0.075, 14, 14);
-  const packetMat = new THREE.MeshBasicMaterial({ color: ACCENT });
-  const packetInk = new THREE.MeshBasicMaterial({ color: INK });
+  const packetMat = new THREE.MeshBasicMaterial({ color: 0x5c96ff });
+  const packetInk = new THREE.MeshBasicMaterial({ color: 0xeef4ff });
   const haloTex = makeHalo();
   const packets = [];
 
@@ -202,6 +201,7 @@ function init() {
 
   canvas.addEventListener('pointerdown', (e) => {
     dragging = true; dragDist = 0; lastX = e.clientX; lastY = e.clientY;
+    canvas.style.cursor = 'grabbing';
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', (e) => {
@@ -218,6 +218,7 @@ function init() {
   const release = (e) => {
     if (!dragging) return;
     dragging = false;
+    canvas.style.cursor = hovered ? 'pointer' : 'grab';
     if (canvas.hasPointerCapture?.(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
     if (dragDist < 6 && hovered) burst(hovered);
   };
@@ -235,9 +236,7 @@ function init() {
     if (hovered) hovered.label.classList.remove('is-hover');
     hovered = n;
     if (hovered) hovered.label.classList.add('is-hover');
-    if (!customCursor) canvas.style.cursor = hovered ? 'pointer' : 'grab';
-    document.body.classList.toggle('hover-3d', !!hovered);
-    document.dispatchEvent(new Event('hover3d'));
+    if (!dragging) canvas.style.cursor = hovered ? 'pointer' : 'grab';
   }
 
   /* ---------- layout ---------- */
@@ -307,7 +306,7 @@ function init() {
         n.core.rotation.x += dt * n.spin * 0.4;
         n.shell.rotation.y -= dt * 0.12;
       }
-      n.shell.material.opacity = (n.isCore ? 0.52 : 0.15) + n.hover * 0.4 + n.pulse * 0.4;
+      n.shell.material.opacity = (n.isCore ? 0.65 : 0.28) + n.hover * 0.35 + n.pulse * 0.35;
       if (!n.isCore) n.mat.color.lerpColors(DARK, ACCENT, Math.max(n.hover, n.pulse) * 0.88);
       n.rings.forEach((r, i) => { r.rotation.z += dt * (i ? -0.3 : 0.45); });
 
@@ -326,7 +325,7 @@ function init() {
 
     for (const l of links) {
       const k = Math.max(l.a.hover, l.b.hover, l.a.pulse, l.b.pulse);
-      l.line.material.opacity = 0.2 + k * 0.52;
+      l.line.material.opacity = 0.3 + k * 0.52;
       l.line.material.color.lerpColors(INK, ACCENT, k);
     }
 
@@ -359,7 +358,7 @@ function init() {
   const setLoop = () => renderer.setAnimationLoop(onScreen && !document.hidden ? frame : null);
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; clock.getDelta(); setLoop(); }).observe(host);
   document.addEventListener('visibilitychange', () => { clock.getDelta(); setLoop(); });
-  if (!customCursor) canvas.style.cursor = 'grab';
+  canvas.style.cursor = 'grab';
   setLoop();
 }
 
