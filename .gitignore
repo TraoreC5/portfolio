@@ -1,0 +1,15 @@
+# OS & Editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Environment & secrets
+.env
+.env.*
+
+# Logs & temporary files
+*.log
+tmp/
+node_modules/

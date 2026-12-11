@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2o4BD+//EdVdaqYr9vYbSPqcHIWa4C5n12ZMX+77amA=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' mailto: https://formspree.io" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Cheick Oumar Traoré — Développeur Full-Stack &amp; Architecte Logiciel</title>
+  <meta name="description" content="Portfolio de Cheick Oumar Traoré, développeur Full-Stack & ingénieur logiciel basé à Abidjan : backend, microservices, architecture logicielle et data." />
+  <meta name="author" content="Cheick Oumar Traoré" />
+  <meta name="theme-color" content="#F2F5FA" />
+  <meta property="og:title" content="Cheick Oumar Traoré — Développeur Full-Stack & Architecte Logiciel" />
+  <meta property="og:description" content="Architectures backend robustes, microservices performants et solutions numériques pragmatiques. Abidjan, Côte d'Ivoire." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_CI" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script src="js/boot.js"></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js":"sha384-61S/Nu32S3E5+n+KpCOTb2eRYps6fVKm+9Gz1QBvSePFthb46f063Aa/qe/lykFZ"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Aller au contenu</a>
+  <div class="cursor" aria-hidden="true"><span class="cursor-ring"></span><span class="cursor-dot"></span></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav-logo" aria-label="Retour à l'accueil">
+      <span class="logo-mark">CT</span>
+      <span class="logo-text">Cheick Oumar Traoré</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Navigation principale">
+      <a href="#about"><span class="mono">01</span><span data-i18n="nav.about">À propos</span></a>
+      <a href="#stack"><span class="mono">02</span><span data-i18n="nav.stack">Stack</span></a>
+      <a href="#projects"><span class="mono">03</span><span data-i18n="nav.projects">Projets</span></a>
+      <a href="#visual"><span class="mono">04</span><span data-i18n="nav.visual">Regard visuel</span></a>
+      <a href="#contact"><span class="mono">05</span><span data-i18n="nav.contact">Contact</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Changer de langue / Switch language">
+        <span data-lang="fr">FR</span><span class="sep">/</span><span data-lang="en">EN</span>
+      </button>
+      <a href="#contact" class="btn btn-ink btn-sm nav-cta" data-i18n="nav.cta">Me contacter</a>
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero-visual" aria-hidden="true">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-labels" id="hero-labels"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <p class="eyebrow hero-in" style="--d:.1s">
+          <span class="status-dot"></span>
+          <span data-i18n="hero.status">Disponible pour de nouvelles opportunités</span>
+          <span class="eyebrow-sep">·</span> Abidjan, CI
+        </p>
+
+        <h1 class="hero-title">
+          <span class="line"><span style="--d:.15s">Cheick Oumar</span></span>
+          <span class="line"><span style="--d:.28s"><em class="serif">Traoré</em><i class="accent-dot">.</i></span></span>
+        </h1>
+
+        <p class="hero-role hero-in" style="--d:.45s" data-i18n="hero.role">Développeur Full-Stack <span class="amp">&amp;</span> Architecte Logiciel</p>
+        <p class="hero-lead hero-in" style="--d:.55s" data-i18n="hero.lead">Je conçois des architectures backend robustes, des microservices performants et des solutions numériques pragmatiques.</p>
+
+        <div class="hero-ctas hero-in" style="--d:.65s">
+          <a href="#projects" class="btn btn-accent magnetic">
+            <span data-i18n="hero.cta1">Voir mes projets</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-ghost magnetic" data-i18n="hero.cta2">Me contacter</a>
+        </div>
+
+        <ul class="hero-meta hero-in" style="--d:.75s">
+          <li><span class="mono">01</span><span data-i18n="hero.m1">Backend &amp; Microservices</span></li>
+          <li><span class="mono">02</span><span data-i18n="hero.m2">Architecture logicielle</span></li>
+          <li><span class="mono">03</span><span data-i18n="hero.m3">Data &amp; Modélisation</span></li>
+        </ul>
+      </div>
+
+      <p class="hero-hint mono" aria-hidden="true"><span class="blink"></span><span data-i18n="hero.hint">Glissez pour explorer l’architecture · cliquez un service</span></p>
+      <a href="#about" class="scroll-cue" aria-label="Défiler vers la suite"><span></span></a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Backend</span><i>✦</i><span>Microservices</span><i>✦</i><span>Architecture</span><i>✦</i><span>Data</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Java Quarkus</span><i>✦</i><span>Python</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>Docker</span><i>✦</i><span>Expo</span><i>✦</i>
+        <span>Backend</span><i>✦</i><span>Microservices</span><i>✦</i><span>Architecture</span><i>✦</i><span>Data</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Java Quarkus</span><i>✦</i><span>Python</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>Docker</span><i>✦</i><span>Expo</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-index mono">01 —</span>
+          <h2 class="section-title" data-i18n="about.title">À propos</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p class="lead-serif" data-i18n="about.lead">Ingénieur logiciel formé à l’<em>IUGB</em>, je construis des systèmes où la rigueur technique sert des usages concrets.</p>
+            <p data-i18n="about.p1">Mon parcours en <strong>Computer Science</strong> à l’International University of Grand-Bassam (IUGB) m’a donné des bases solides en conception logicielle, algorithmique et architectures distribuées. Au sein de la <strong>DSIB</strong> à la <strong>Direction Générale du Budget et des Finances (DGBF)</strong>, j’ai mis ces acquis au service de l’administration publique en concevant des workflows et des microservices dédiés au cadrage budgétaire.</p>
+            <p data-i18n="about.p2">J’aime les architectures claires, les API bien pensées et les données fiables. Je travaille en français et en <strong>anglais (niveau CECR B2)</strong>.</p>
+            <p data-i18n="about.p3">En dehors du code, je pratique la <strong>photographie</strong> — y compris la <strong>photographie mobile</strong> — l’étalonnage couleur et, en débutant, le montage vidéo par plaisir sur des projets personnels : un regard visuel qui nourrit mon souci du détail sur les interfaces web et mobiles.</p>
+          </div>
+
+          <figure class="about-portrait reveal tilt" data-zoom="assets/photos/cheick-portrait.jpg" data-caption="Cheick Oumar Traoré — Abidjan, Côte d’Ivoire" data-caption-en="Cheick Oumar Traoré — Abidjan, Côte d’Ivoire">
+            <div class="card-glare" aria-hidden="true"></div>
+            <img src="assets/photos/cheick-portrait.jpg" width="768" height="1024" alt="Portrait de Cheick Oumar Traoré" loading="lazy" decoding="async" />
+            <figcaption class="mono"><span>Cheick Oumar Traoré</span><span>Abidjan, CI</span></figcaption>
+          </figure>
+
+          <aside class="about-card reveal tilt" aria-label="Fiche synthétique">
+            <div class="card-glare" aria-hidden="true"></div>
+            <p class="card-head mono"><span>profile.json</span><span class="dots"><i></i><i></i><i></i></span></p>
+            <dl>
+              <div><dt data-i18n="about.k1">Localisation</dt><dd>Abidjan, Côte d’Ivoire</dd></div>
+              <div><dt data-i18n="about.k2">Formation</dt><dd>IUGB — Computer Science</dd></div>
+              <div><dt data-i18n="about.k3">Expérience</dt><dd data-i18n="about.v3">DGBF · DSIB — Stage &amp; microservices</dd></div>
+              <div><dt data-i18n="about.k4">Langues</dt><dd data-i18n="about.v4">Français · Anglais (CECR B2)</dd></div>
+              <div><dt data-i18n="about.k5">Hors du code</dt><dd data-i18n="about.v5">Photo &amp; photo mobile, étalonnage, montage vidéo perso</dd></div>
+            </dl>
+          </aside>
+        </div>
+
+        <ol class="timeline reveal">
+          <li>
+            <span class="mono tl-index">A.</span>
+            <h3>International University of Grand-Bassam</h3>
+            <p data-i18n="tl.1">Formation supérieure en Computer Science. Projet Capstone d’architecture fonctionnelle et d’infrastructure.</p>
+          </li>
+          <li>
+            <span class="mono tl-index">B.</span>
+            <h3>DGBF · DSIB</h3>
+            <p data-i18n="tl.2">Stage académique : workflow de projection des recettes, gestion des régies et microservices Java Quarkus &amp; Python.</p>
+          </li>
+          <li>
+            <span class="mono tl-index">C.</span>
+            <h3 data-i18n="tl.3t">Anglais CECR B2</h3>
+            <p data-i18n="tl.3">Capacité professionnelle à documenter, concevoir et collaborer en français comme en anglais (niveau B2).</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section class="section stack" id="stack">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-index mono">02 —</span>
+          <h2 class="section-title" data-i18n="stack.title">Stack technique</h2>
+          <p class="section-sub" data-i18n="stack.sub">Des outils choisis pour construire des systèmes fiables, de la base de données jusqu’à l’écran.</p>
+        </header>
+
+        <div class="stack-grid">
+          <div class="sphere-wrap reveal">
+            <div class="tag-sphere" id="tag-sphere" role="group" aria-label="Nuage 3D des technologies"></div>
+            <p class="sphere-hint mono" data-i18n="stack.hint">Faites glisser la sphère · cliquez une techno</p>
+          </div>
+
+          <div class="poles">
+            <article class="pole reveal" data-pole="backend">
+              <header><span class="mono pole-letter">A</span><h3 data-i18n="pole.backend.t">Backend &amp; Architecture</h3></header>
+              <p data-i18n="pole.backend.d">API REST, microservices et monorepos structurés pour durer.</p>
+              <ul class="chips">
+                <li>Node.js</li><li>Express</li><li>TypeScript (tsx)</li><li>Java · Quarkus</li><li>Python</li><li>REST</li><li>Turborepo</li>
+              </ul>
+            </article>
+            <article class="pole reveal" data-pole="front">
+              <header><span class="mono pole-letter">B</span><h3 data-i18n="pole.front.t">Frontend &amp; Mobile</h3></header>
+              <p data-i18n="pole.front.d">Interfaces responsives et applications mobiles cross-platform.</p>
+              <ul class="chips">
+                <li>React Native</li><li>Expo</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li data-i18n="chip.responsive">UI responsive</li>
+              </ul>
+            </article>
+            <article class="pole reveal" data-pole="data">
+              <header><span class="mono pole-letter">C</span><h3 data-i18n="pole.data.t">Bases de données &amp; DevOps</h3></header>
+              <p data-i18n="pole.data.d">Modélisation relationnelle, ORM typé et déploiements conteneurisés.</p>
+              <ul class="chips">
+                <li>PostgreSQL</li><li>Neon Cloud</li><li>Prisma ORM</li><li>Docker</li><li>Git</li><li>GitHub</li>
+              </ul>
+            </article>
+            <article class="pole reveal" data-pole="modeling">
+              <header><span class="mono pole-letter">D</span><h3 data-i18n="pole.mod.t">Data &amp; Modélisation</h3></header>
+              <p data-i18n="pole.mod.d">Consolider les séries historiques, projeter et restituer des indicateurs clairs.</p>
+              <ul class="chips">
+                <li data-i18n="chip.m1">Modélisation budgétaire</li><li data-i18n="chip.m2">Projections &amp; KPIs</li><li data-i18n="chip.m3">Traitement de données</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section projects" id="projects">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-index mono">03 —</span>
+          <h2 class="section-title" data-i18n="projects.title">Projets &amp; expériences</h2>
+          <p class="section-sub" data-i18n="projects.sub">Des réalisations concrètes en ingénierie logicielle, microservices et conception d’architectures.</p>
+        </header>
+
+        <!-- Project 1 : DGBF / DSIB -->
+        <article class="project project--featured reveal" id="p-dgbf">
+          <div class="project-info">
+            <p class="project-meta mono"><span>01</span><span>DGBF · DSIB</span><span data-i18n="p1.meta">Stage académique</span></p>
+            <h3 class="project-title" data-i18n="p1.title">Cadrage budgétaire <em>&amp; microservices</em></h3>
+            <p data-i18n="p1.desc">Au sein de la DSIB de la Direction Générale du Budget et des Finances (DGBF), j’ai conçu un workflow de projection des recettes en 5 étapes, développé les microservices associés et intégré les vues de suivi des projections et des régies financières.</p>
+            <ul class="project-points">
+              <li data-i18n="p1.l1">Conception d’un workflow de projection des recettes en <strong>5 étapes</strong> (cadrage budgétaire)</li>
+              <li data-i18n="p1.l2">Développement de microservices en <strong>Java Quarkus</strong> et <strong>Python</strong> (séries historiques, projections 2026–2030 et taux de fiabilité)</li>
+              <li data-i18n="p1.l3">Gestion du référentiel des régies financières (Douanes, Impôts, Trésor Public, Régies agricoles, minières et énergétiques)</li>
+            </ul>
+            <ul class="chips">
+              <li>Java · Quarkus</li><li>Python</li><li>Microservices</li><li>REST</li><li>Workflow</li>
+            </ul>
+          </div>
+
+          <div class="workflow" id="workflow">
+            <div class="wf-head mono">
+              <span>revenue-projection.workflow</span>
+              <span class="wf-status"><i></i>running</span>
+            </div>
+            <div class="wf-steps" role="tablist" aria-label="Étapes du workflow">
+              <button class="wf-step" role="tab" type="button"><span class="wf-num">1</span><span class="wf-name" data-i18n="wf.s1">Collecte</span></button>
+              <button class="wf-step" role="tab" type="button"><span class="wf-num">2</span><span class="wf-name" data-i18n="wf.s2">Hypothèses</span></button>
+              <button class="wf-step" role="tab" type="button"><span class="wf-num">3</span><span class="wf-name" data-i18n="wf.s3">Projection</span></button>
+              <button class="wf-step" role="tab" type="button"><span class="wf-num">4</span><span class="wf-name" data-i18n="wf.s4">Scénarios</span></button>
+              <button class="wf-step" role="tab" type="button"><span class="wf-num">5</span><span class="wf-name" data-i18n="wf.s5">Synthèse</span></button>
+            </div>
+            <div class="wf-progress"><span></span></div>
+            <div class="wf-panels">
+              <div class="wf-panel" role="tabpanel">
+                <h4 data-i18n="wf.p1.t">Collecte &amp; consolidation</h4>
+                <p data-i18n="wf.p1.d">Agrégation des séries historiques de recettes par régie et normalisation des sources de données.</p>
+                <code>svc → data-ingest · python</code>
+              </div>
+              <div class="wf-panel" role="tabpanel" hidden>
+                <h4 data-i18n="wf.p2.t">Hypothèses de cadrage</h4>
+                <p data-i18n="wf.p2.d">Paramétrage des indicateurs clés qui conditionnent la projection pluriannuelle des recettes.</p>
+                <code>svc → params-api · quarkus</code>
+              </div>
+              <div class="wf-panel" role="tabpanel" hidden>
+                <h4 data-i18n="wf.p3.t">Modélisation &amp; projection</h4>
+                <p data-i18n="wf.p3.d">Calcul des projections par des microservices dédiés : Java Quarkus pour la logique métier, Python pour les traitements analytiques.</p>
+                <code>svc → projection-engine · quarkus + python</code>
+              </div>
+              <div class="wf-panel" role="tabpanel" hidden>
+                <h4 data-i18n="wf.p4.t">Ajustements &amp; scénarios</h4>
+                <p data-i18n="wf.p4.d">Comparaison de scénarios, indicateurs de croissance et de fiabilité, et traçabilité des ajustements.</p>
+                <code>svc → scenario-svc · quarkus</code>
+              </div>
+              <div class="wf-panel" role="tabpanel" hidden>
+                <h4 data-i18n="wf.p5.t">Validation &amp; synthèse</h4>
+                <p data-i18n="wf.p5.d">Consolidation des résultats et restitution visuelle pour le cadrage budgétaire au sein de la DSIB.</p>
+                <code>svc → reporting · rest api</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real internship screenshots -->
+          <div class="project-screens">
+            <figure class="screen-card" data-zoom-group="dsib" data-zoom="assets/projects/dsib-projections.png" data-caption="DGBF · DSIB — Évolution historique et projections des recettes (2016–2030)" data-caption-en="DGBF · DSIB — Historical revenue trends and 2026–2030 projections">
+              <div class="screen-bar mono">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span data-i18n="p1.sc1">Aperçu · Projections &amp; KPIs des recettes</span>
+                <span class="screen-zoom" data-i18n="zoom.open">Agrandir ↗</span>
+              </div>
+              <img src="assets/projects/dsib-projections.png" width="1024" height="489" alt="Interface DSIB : KPIs et graphique d'évolution et projections des recettes 2016-2030" loading="lazy" decoding="async" />
+            </figure>
+
+            <figure class="screen-card" data-zoom-group="dsib" data-zoom="assets/projects/dsib-regies.png" data-caption="DGBF · DSIB — Module de gestion et d'export du référentiel des Régies financières" data-caption-en="DGBF · DSIB — Management and export directory of financial agencies">
+              <div class="screen-bar mono">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span data-i18n="p1.sc2">Aperçu · Référentiel des Régies financières</span>
+                <span class="screen-zoom" data-i18n="zoom.open">Agrandir ↗</span>
+              </div>
+              <img src="assets/projects/dsib-regies.png" width="1024" height="498" alt="Interface DSIB : tableau de gestion des Régies (Douanes, Impôts, Trésor Public, Régies agricoles, énergétiques et minières)" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+        </article>
+
+        <!-- Project 2 : Capstone -->
+        <article class="project project--featured project--second reveal" id="p-capstone">
+          <div class="project-info">
+            <p class="project-meta mono"><span>02</span><span>IUGB</span><span data-i18n="p2.meta">Projet Capstone</span></p>
+            <h3 class="project-title" data-i18n="p2.title">Architecture fonctionnelle <em>&amp; infrastructure</em></h3>
+            <p data-i18n="p2.desc">Projet de fin de cycle en Computer Science à l’IUGB : conception et modélisation complète des flux fonctionnels, du découpage en services et de l’infrastructure technique d’une application logicielle.</p>
+            <ul class="project-points">
+              <li data-i18n="p2.l1">Cartographie des parcours métiers, contrats d’API REST et séparation des responsabilités (Auth, Core, Reporting)</li>
+              <li data-i18n="p2.l2">Conception d’un point d’entrée unifié (API Gateway) pour les clients web et mobile</li>
+              <li data-i18n="p2.l3">Modélisation de la persistance relationnelle PostgreSQL et conteneurisation Docker de l’infrastructure</li>
+            </ul>
+            <ul class="chips">
+              <li data-i18n="chip.p2a">Flux fonctionnels</li><li data-i18n="chip.p2b">Modélisation</li><li>Infrastructure</li><li>Docker</li><li>PostgreSQL</li><li>REST</li>
+            </ul>
+          </div>
+
+          <div class="arch-wrap">
+            <svg class="arch" viewBox="0 0 400 262" role="img" aria-label="Schéma d'architecture en couches : clients, API gateway, services, base de données">
+              <g class="arch-flows">
+                <path d="M102 42 V74" /><path d="M297 42 V74" />
+                <path d="M200 108 V116 H79 V146" /><path d="M200 108 V146" /><path d="M200 108 V116 H321 V146" />
+                <path d="M79 180 V210" /><path d="M200 180 V210" /><path d="M321 180 V210" />
+              </g>
+              <rect class="arch-infra" x="8" y="124" width="384" height="130" rx="12" />
+              <text class="arch-infra-label" x="20" y="138">infra · docker</text>
+
+              <g class="arch-node"><rect x="20" y="8" width="165" height="34" rx="8"/><text x="102.5" y="25">Client Web</text></g>
+              <g class="arch-node"><rect x="215" y="8" width="165" height="34" rx="8"/><text x="297.5" y="25">Client Mobile</text></g>
+              <g class="arch-node is-key"><rect x="20" y="74" width="360" height="34" rx="8"/><text x="200" y="91">API Gateway · REST</text></g>
+              <g class="arch-node"><rect x="24" y="146" width="110" height="34" rx="8"/><text x="79" y="163">Auth</text></g>
+              <g class="arch-node"><rect x="145" y="146" width="110" height="34" rx="8"/><text x="200" y="163">Core</text></g>
+              <g class="arch-node"><rect x="266" y="146" width="110" height="34" rx="8"/><text x="321" y="163">Reporting</text></g>
+              <g class="arch-node"><rect x="24" y="210" width="352" height="34" rx="8"/><text x="200" y="227">PostgreSQL</text></g>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ VISUAL / PASSION ============ -->
+    <section class="section visual" id="visual">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-index mono">04 —</span>
+          <h2 class="section-title" data-i18n="visual.title">Hors du code</h2>
+          <p class="section-sub" data-i18n="visual.sub">Photographie, photo mobile &amp; étalonnage — le regard personnel qui nourrit mes interfaces.</p>
+        </header>
+
+        <div class="visual-grid">
+          <div class="visual-intro reveal">
+            <p class="lead-serif" data-i18n="visual.lead">Cadrer, observer la lumière, étalonner : <em>chaque détail compte</em>, sur un écran comme dans une image.</p>
+            <p data-i18n="visual.p">Je pratique la photographie — y compris au smartphone — la colorimétrie (création de LUTs 3D .cube) et, en débutant, le montage vidéo simplement par plaisir sur des projets personnels. Une exploration créative libre qui affûte mon coup d’œil au quotidien.</p>
+            <ul class="visual-list mono">
+              <li data-i18n="visual.li1">Photographie &amp; photo mobile</li>
+              <li data-i18n="visual.li2">Étalonnage · LUTs 3D .cube</li>
+              <li data-i18n="visual.li3">Montage vidéo (loisir &amp; projets perso)</li>
+              <li data-i18n="visual.li4">Lumière &amp; composition</li>
+            </ul>
+          </div>
+
+          <figure class="lut reveal" id="lut" data-preset="cobalt">
+            <div class="lut-stage">
+              <canvas class="lut-before" id="lut-before"></canvas>
+              <div class="lut-after"><canvas id="lut-after"></canvas></div>
+              <div class="lut-handle" aria-hidden="true"><span></span></div>
+              <span class="lut-tag lut-tag--l mono">LOG · <span data-i18n="lut.before">neutre</span></span>
+              <span class="lut-tag lut-tag--r mono">LUT · <span class="lut-name">Cobalt &amp; Or</span></span>
+              <input class="lut-range" id="lut-range" type="range" min="0" max="100" value="50" aria-label="Comparer avant / après étalonnage" />
+            </div>
+            <figcaption class="lut-controls">
+              <span class="mono" data-i18n="lut.hint">Ma prise de vue · glissez pour comparer l’étalonnage</span>
+              <div class="lut-presets" role="group" aria-label="LUT">
+                <button type="button" data-preset="cobalt" class="is-active" data-i18n="lut.p1">Cobalt &amp; Or</button>
+                <button type="button" data-preset="cyan">Cyan Dusk</button>
+                <button type="button" data-preset="noir" data-i18n="lut.p3">Noir Argentique</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Galerie personnelle (photos de Cheick) -->
+        <div class="gallery">
+          <figure class="tile tile--tall reveal tilt" data-zoom-group="gallery" data-zoom="assets/gallery/portrait-ombre.jpg" data-caption="Portrait · Clair-obscur &amp; grain" data-caption-en="Portrait · Chiaroscuro &amp; grain">
+            <img src="assets/gallery/portrait-ombre.jpg" width="790" height="1024" alt="Portrait monochrome en clair-obscur avec bob blanc" loading="lazy" decoding="async" />
+            <figcaption><span class="mono" data-i18n="g1.tag">Portrait · Monochrome</span><strong data-i18n="g1.t">Ombre &amp; contraste</strong></figcaption>
+          </figure>
+
+          <figure class="tile reveal tilt" data-zoom-group="gallery" data-zoom="assets/gallery/mosquee-crepuscule.jpg" data-caption="Architecture · Dôme doré sous ciel bleu profond" data-caption-en="Architecture · Golden dome under a deep twilight sky">
+            <img src="assets/gallery/mosquee-crepuscule.jpg" width="1024" height="768" alt="Mosquée au dôme doré illuminée au crépuscule" loading="lazy" decoding="async" />
+            <figcaption><span class="mono" data-i18n="g2.tag">Architecture · Photo mobile</span><strong data-i18n="g2.t">Dôme &amp; lumière du soir</strong></figcaption>
+          </figure>
+
+          <figure class="tile tile--tall reveal tilt" data-zoom-group="gallery" data-zoom="assets/gallery/lune-pleine.jpg" data-caption="Ciel nocturne · Pleine lune ambrée" data-caption-en="Night sky · Amber full moon">
+            <img src="assets/gallery/lune-pleine.jpg" width="768" height="1024" alt="Pleine lune orangée photographiée dans le ciel nocturne" loading="lazy" decoding="async" />
+            <figcaption><span class="mono" data-i18n="g3.tag">Nuit · Photo mobile</span><strong data-i18n="g3.t">Pleine lune ambrée</strong></figcaption>
+          </figure>
+
+          <figure class="tile reveal tilt" data-zoom-group="gallery" data-zoom="assets/gallery/lumiere-enfance.jpg" data-caption="Instantané · Regard face à la lumière" data-caption-en="Candid · Looking into warm light">
+            <img src="assets/gallery/lumiere-enfance.jpg" width="1024" height="768" alt="Enfant observant de près un projecteur lumineux chaud dans la nuit" loading="lazy" decoding="async" />
+            <figcaption><span class="mono" data-i18n="g4.tag">Instantané · Clair-obscur</span><strong data-i18n="g4.t">Curiosité &amp; halo</strong></figcaption>
+          </figure>
+
+          <figure class="tile tile--tall reveal tilt" data-zoom-group="gallery" data-zoom="assets/gallery/nuit-feuillage.jpg" data-caption="Noir &amp; blanc · Ramures nocturnes" data-caption-en="Black &amp; white · Night branches">
+            <img src="assets/gallery/nuit-feuillage.jpg" width="767" height="1024" alt="Branches d'arbre éclairées dans la nuit en noir et blanc" loading="lazy" decoding="async" />
+            <figcaption><span class="mono" data-i18n="g5.tag">Noir &amp; blanc · Nuit</span><strong data-i18n="g5.t">Ramures nocturnes</strong></figcaption>
+          </figure>
+
+          <figure class="tile tile--tall reveal tilt" data-zoom-group="gallery" data-zoom="assets/gallery/silhouette-argentique.jpg" data-caption="Étalonnage · Texture pellicule au crépuscule" data-caption-en="Colour grading · Film-grain silhouette at dusk">
+            <img src="assets/gallery/silhouette-argentique.jpg" width="768" height="1024" alt="Silhouette d'un grand arbre et d'un pylône avec cadre et grain argentique" loading="lazy" decoding="async" />
+            <figcaption><span class="mono" data-i18n="g6.tag">Étalonnage · Grain</span><strong data-i18n="g6.t">Silhouette argentique</strong></figcaption>
+          </figure>
+
+          <figure class="tile reveal tilt" data-zoom-group="gallery" data-zoom="assets/gallery/branches-azur.jpg" data-caption="Minimalisme · Lignes organiques sur ciel bleuté" data-caption-en="Minimalism · Organic lines against a slate-blue sky">
+            <img src="assets/gallery/branches-azur.jpg" width="1024" height="767" alt="Branches dénudées se découpant sur un ciel bleu ardoise" loading="lazy" decoding="async" />
+            <figcaption><span class="mono" data-i18n="g7.tag">Minimalisme · Photo mobile</span><strong data-i18n="g7.t">Lignes sur ciel d’ardoise</strong></figcaption>
+          </figure>
+
+          <figure class="tile tile--eye reveal tilt" data-zoom-group="gallery" data-zoom="assets/gallery/regard-ambre.jpg" data-caption="Macro &amp; colorimétrie · Reflet dans l’iris" data-caption-en="Macro &amp; colour study · Amber reflection in the iris">
+            <img src="assets/gallery/regard-ambre.jpg" width="768" height="1024" alt="Gros plan macro d'un œil éclairé d'une lumière ambrée" loading="lazy" decoding="async" />
+            <figcaption><span class="mono" data-i18n="g8.tag">Macro · Colorimétrie</span><strong data-i18n="g8.t">Reflet dans l’iris</strong></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-intro reveal">
+          <span class="section-index mono">05 —</span>
+          <h2 class="contact-title" data-i18n="contact.title">Construisons quelque chose de <em>solide</em>.</h2>
+          <p data-i18n="contact.lead">Une opportunité, une mission ou un projet d’architecture backend ? Écrivez-moi, je réponds rapidement.</p>
+
+          <ul class="contact-links">
+            <li>
+              <span class="mono">E-mail</span>
+              <a data-link="email" data-link-text href="mailto:cheicky.traore33@gmail.com">cheicky.traore33@gmail.com</a>
+              <button type="button" class="copy-btn mono" id="copy-email" data-i18n="contact.copy">Copier</button>
+            </li>
+            <li>
+              <span class="mono">GitHub</span>
+              <a data-link="github" href="https://github.com/TraoreC5" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span data-github-label>github.com/TraoreC5</span> <span class="arrow">↗</span></a>
+            </li>
+            <li>
+              <span class="mono" data-i18n="contact.loc">Basé à</span>
+              <span class="contact-plain">Abidjan · <span id="abj-time">--:--</span> GMT</span>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="field-row">
+            <label class="field">
+              <span class="mono" data-i18n="f.name">Nom</span>
+              <input type="text" name="name" required maxlength="100" autocomplete="name" data-i18n-ph="ph.name" placeholder="Votre nom" />
+            </label>
+            <label class="field">
+              <span class="mono">E-mail</span>
+              <input type="email" name="email" required maxlength="160" autocomplete="email" data-i18n-ph="ph.email" placeholder="vous@exemple.com" />
+            </label>
+          </div>
+          <label class="field">
+            <span class="mono" data-i18n="f.subject">Objet</span>
+            <select name="subject">
+              <option value="Opportunité d'emploi" data-i18n="f.o1">Opportunité d’emploi</option>
+              <option value="Mission freelance" data-i18n="f.o2">Mission freelance</option>
+              <option value="Collaboration" data-i18n="f.o3">Collaboration</option>
+              <option value="Autre" data-i18n="f.o4">Autre</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="mono">Message</span>
+            <textarea name="message" rows="5" required maxlength="3000" data-i18n-ph="ph.msg" placeholder="Parlez-moi de votre projet…"></textarea>
+          </label>
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="form-foot">
+            <button type="submit" class="btn btn-accent magnetic">
+              <span data-i18n="f.send">Envoyer le message</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner mono">
+      <span>© <span id="year">2026</span> Cheick Oumar Traoré</span>
+      <span data-i18n="footer.made">Conçu &amp; codé à Abidjan</span>
+      <a href="#top" data-i18n="footer.top">Haut de page ↑</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox avec navigation précédent / suivant -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu plein écran" hidden>
+    <button type="button" class="lightbox-close mono" id="lightbox-close" aria-label="Fermer / Close">✕</button>
+    <button type="button" class="lightbox-nav lightbox-nav--prev mono" id="lightbox-prev" aria-label="Précédent / Previous" hidden>‹</button>
+    <button type="button" class="lightbox-nav lightbox-nav--next mono" id="lightbox-next" aria-label="Suivant / Next" hidden>›</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="" />
+      <figcaption class="mono">
+        <span class="lightbox-count" id="lightbox-count" hidden></span>
+        <span id="lightbox-cap"></span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/hero3d.js"></script>
+</body>
+</html>
