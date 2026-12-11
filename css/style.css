@@ -588,8 +588,9 @@ a, button, select { cursor: pointer; }
   border-top: 1px solid rgba(155, 196, 255, .2);
 }
 .screen-card {
+  display: flex; flex-direction: column;
   margin: 0; border-radius: 16px; overflow: hidden;
-  border: 1px solid rgba(155, 196, 255, .26); background: rgba(8, 16, 34, .55);
+  border: 1px solid rgba(155, 196, 255, .26); background: #fff;
   box-shadow: 0 22px 48px -28px rgba(4, 8, 18, .65);
   cursor: zoom-in;
   transition: transform .4s var(--ease), border-color .3s, box-shadow .4s;
@@ -597,14 +598,13 @@ a, button, select { cursor: pointer; }
 .screen-card:hover { transform: translateY(-3px); border-color: #7EB0FF; box-shadow: 0 26px 54px -24px rgba(30, 94, 255, .45); }
 .screen-bar {
   display: flex; align-items: center; gap: 10px;
-  padding: 9px 14px; background: rgba(8, 16, 36, .72); border-bottom: 1px solid rgba(155, 196, 255, .18);
+  padding: 9px 14px; background: rgba(8, 16, 36, .88); border-bottom: 1px solid rgba(155, 196, 255, .18);
   font-size: 11px; color: var(--cream-muted);
 }
 .screen-bar .dots i { background: rgba(255, 255, 255, .22); }
 .screen-bar .dots i:first-child { background: var(--accent-2); }
 .screen-zoom { margin-left: auto; color: #8BB8FF; font-weight: 500; }
-.screen-card img { width: 100%; aspect-ratio: 1024 / 494; object-fit: cover; object-position: top center; background: #fff; opacity: .95; transition: opacity .3s; }
-.screen-card:hover img { opacity: 1; }
+.screen-card img { width: 100%; height: auto; object-fit: contain; background: #fff; margin: auto 0; }
 
 .arch-wrap { background: rgba(6, 13, 28, .48); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(155, 196, 255, .24); border-radius: 18px; padding: 24px; }
 .arch { width: 100%; height: auto; overflow: visible; }
